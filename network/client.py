@@ -13,6 +13,7 @@ from typing import Dict, Optional, Callable, Any, Tuple
 import urllib3
 
 from curl_cffi import requests
+from curl_cffi.const import CurlHttpVersion
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 from network.config import HTTPConfig, EvasionLevel
@@ -254,7 +255,8 @@ class HTTPClient:
                             "headers": cur_headers,
                             "timeout": timeout_val,
                             "allow_redirects": False,
-                            "verify": _req_verify
+                            "verify": _req_verify,
+                            "http_version": CurlHttpVersion.V1_1
                         }
                         
                         if cur_data is not None:
