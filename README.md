@@ -1,89 +1,234 @@
-<p align="center">
+
+<div align="center">
   <img src="logo.png" alt="TànPhá Logo" width="200"/>
-</p>
+</div>
 
-<h1 align="center">TànPhá V5 (Beta)</h1>
-
-<p align="center">
-  <i>An AI-Assisted Open-Source DAST Framework. Built from scratch on an Android Phone.</i>
-</p>
+<h1 align="center">TànPhá V5.1 Beta</h1>
 
 <p align="center">
+  <strong>All-in-One Security Framework</strong>
+</p>
+
+<p align="center">
+  An independently developed modular security framework, built from an Android phone.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-V5.1%20Beta-blue" alt="Version"/>
+  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Linux-green" alt="Platform"/>
+  <img src="https://img.shields.io/badge/Language-Python-yellow" alt="Language"/>
+  <img src="https://img.shields.io/badge/Status-Beta-orange" alt="Status"/>
+</p>
+
+<p align="center">
+  <a href="#about">About</a> •
   <a href="#features">Features</a> •
+  <a href="#modules">Modules</a> •
   <a href="#installation">Installation</a> •
-  <a href="#usage">Usage</a> •
+  <a href="#testing">Testing</a> •
   <a href="#support">Support</a>
 </p>
 
 ---
 
-## 📖 About TànPhá
+## About
 
-**TànPhá** (Vietnamese for *Destruction*) is a custom, lightweight Dynamic Application Security Testing (DAST) framework. It is designed to be fast, highly accurate, and accessible to everyone—from bug bounty hunters to security researchers.
+**TànPhá** is an independently developed, modular, all-in-one security framework designed to bring multiple security assessment capabilities into one environment.
 
-Unlike enterprise tools that charge thousands of dollars, TànPhá is 100% free and open-source. 
+The project aims to make security tooling more accessible, from beginners learning security concepts to experienced security researchers.
 
-> **Current Status:** Beta. 
-> Our primary focus is on **Zero False Positives**. We believe a scanner should never waste a researcher's time with hallucinated alerts. 
+Developed primarily using an Android phone, TànPhá currently supports:
 
-### 🏆 Benchmark Results
-In our testing against the **OWASP Benchmark** (Command Injection Category), TànPhá V5 achieved:
-*   **Detection Rate (TPR):** 90%+
-*   **False Positive Rate (FPR):** **0.0%**
-*   *Note: We are continuously working to eliminate remaining False Negatives.*
+- Android through Termux
+- Linux environments
 
-## ✨ Key Features
+**Current Version:** V5.1 Beta
 
-*   **🧠 AI Hydra (Multi-Provider):** Uses a 4-tier AI fallback (OpenRouter, SambaNova, Mistral, Gemini) to verify vulnerabilities and eliminate false positives.
-*   **🛡️ WAF Evasion:** Built-in `curl_cffi` integration to impersonate real Chrome browsers, bypassing Cloudflare/DataDome.
-*   **🎯 Multi-Vector Injection:** Tests not just GET/POST parameters, but also HTTP Headers, Cookies, and Environment Variables.
-*   **🖥️ Custom OS-Style UI:** A fully interactive, terminal-based OS-style interface (Neofetch style) with glitch boot sequences.
-*   **📄 Automated Reporting:** Automatically generates professional JSON, HTML, and PDF reports.
+TànPhá is actively evolving. Features and modules may change as development and testing continue.
 
-## 🛠️ Installation
+## Features
 
-TànPhá is designed to run on Termux (Android) or any Linux environment.
+- **Modular Architecture:** Separate components for different security assessment tasks.
+- **WAF Evasion Integration:** `curl_cffi`-based browser impersonation integration, tested with Cloudflare and DataDome.
+- **Multi-Vector Assessment:** Assessment capabilities across different web request components.
+- **Interactive Terminal Interface:** A custom terminal-based interface.
+- **Automated Reporting:** Structured security assessment output.
+- **Activity Logging:** Records activity during framework operations.
+- **Independent Development:** Built and maintained as an independent project.
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/exelumare/T-nPh--framework.git
-cd T-nPh--framework
+## Modules
 
-# 2. Install dependencies
-pkg install python clang make openssl libffi libxml2 libxslt pkg-config -y
-pip install -r requirements.txt
+TànPhá uses a modular structure to keep individual capabilities separate.
 
-# 3. Setup Environment Variables
-cp .env.example .env
-nano .env # Add your API keys here
+### SQLi Dumper
+
+- Database testing involving Oracle, PostgreSQL, and MySQL.
+- Dedicated SQL injection assessment module.
+- Continues to receive development and compatibility improvements.
+
+### CMD Injection Scanner
+
+- Command injection assessment module.
+- Successfully tested in PortSwigger Web Security Academy labs.
+
+### CMD Shell
+
+- Experimental module.
+- Tested in DVWA Low and Medium environments.
+- DVWA High testing is still pending.
+
+### Reverse Shell
+
+- Experimental component.
+- Payload generation functionality is present.
+- Listener checking functionality is present.
+- External tunneling is not currently integrated and requires separate infrastructure.
+
+Module availability does not imply that every feature has reached production-ready stability.
+
+## Architecture
+
+TànPhá follows a staged execution workflow:
+
+```text
+START
+  |
+SCOPE_CHECK
+  |
+DISCOVERY
+  |
+SEQUENCE
+  |
+BASELINE
+  |
+FINGERPRINT
+  |
+MODULE_SELECTION
+  |
+ASSESSMENT
+  |
+VALIDATION
+  |
+CLASSIFICATION
+  |
+EXPLOIT
+  |
+REPORT
+  |
+END
 ```
 
-🚀 Usage
+The architecture separates discovery, assessment, validation, classification, and reporting into distinct stages.
 
-Run TànPhá in interactive menu mode:
+## Testing and Evaluation
+
+Development and testing have involved controlled environments, including:
+
+- PortSwigger Web Security Academy
+- DVWA
+- OWASP Benchmark
+
+### Current Testing Notes
+
+| Component | Testing Status |
+|---|---|
+| SQLi Dumper | Oracle, PostgreSQL, MySQL tested |
+| CMD Injection Scanner | PortSwigger labs tested |
+| CMD Shell | DVWA Low and Medium tested |
+| CMD Shell DVWA High | Pending |
+| WAF Integration | Cloudflare and DataDome testing verified |
+| OWASP Benchmark | Previous results are outdated and are not presented as V5.1 performance metrics |
+
+Testing results are specific to the tested environments and should not be interpreted as guarantees of detection accuracy or compatibility across all applications.
+
+## Installation
+
+### Android / Termux
+
+```bash
+git clone https://github.com/exelumare/T-nPh--framework.git
+
+cd T-nPh--framework
+
+pkg install python clang make openssl libffi libxml2 libxslt pkg-config -y
+
+pip install -r requirements.txt
+```
+
+### Linux
+
+```bash
+git clone https://github.com/exelumare/T-nPh--framework.git
+
+cd T-nPh--framework
+
+python -m pip install -r requirements.txt
+```
+
+## Usage
+
+Start the interactive interface:
 
 ```bash
 python main.py
 ```
 
-Run in headless mode (direct scan):
+Follow the available menu options to explore the framework.
 
-```bash
-python main.py -u "https://target.com" -m full --delay 1.5
-```
+## Platform Support
 
-☕ Support the Project
+| Platform | Support |
+|---|---|
+| Android / Termux | Supported |
+| Linux | Supported |
+| Windows | Not currently documented as supported |
 
-TànPhá is built by a solo developer in his free time. It is completely free and will always be free.
+## Responsible Security Research
 
-However, if this tool helps you find a bug and earn a bounty, consider supporting the development! Your donations go directly to keeping the AI servers alive and buying coffee for late-night coding sessions.
+TànPhá is intended for security education, research, and authorized security assessment.
 
-· Ko-fi (International): https://ko-fi.com/exelumare
+Users are responsible for complying with applicable laws, platform policies, and the permissions governing the systems they test.
 
-⚠️ Disclaimer
+Do not access, modify, or disrupt systems or data without appropriate authorization.
 
-This tool is intended for educational purposes and authorized security testing only. Do not use TànPhá against systems you do not own or have explicit permission to test. The developer is not responsible for any misuse or damage caused by this tool.
+## Support
+
+TànPhá is independently developed and made available without a paid feature requirement.
+
+If you find the project useful and want to support its continued development, voluntary contributions are appreciated.
+
+<p align="center">
+  <a href="https://ko-fi.com/exelumare">
+    <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support TànPhá on Ko-fi"/>
+  </a>
+</p>
+
+International support: **[Ko-fi](https://ko-fi.com/exelumare)**
+
+## License
+
+TànPhá currently does not have a confirmed software license.
+
+Until a recognized license is added, the repository's public availability does not grant permission to reuse, modify, or redistribute its code.
+
+## Development Status
+
+TànPhá V5.1 is currently in **Beta**.
+
+Development priorities include:
+
+- Improving module reliability.
+- Expanding compatibility.
+- Refining validation and classification.
+- Improving framework stability.
+- Continuing controlled security testing.
 
 ---
 
-Built with chaos, coffee, and pure Python. - Exelumare
+<p align="center">
+  Built with chaos, coffee, and pure Python.
+</p>
+
+<p align="center">
+  <strong>Exelumare</strong>
+</p>
