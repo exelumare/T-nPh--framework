@@ -210,7 +210,7 @@ class SQLInjectionModule(BaseModule):
                 if is_suspicious:
                     print(f"      [!] Anomaly on '{param}' with '{payload}'! Asking AI...")
                     try:
-                        ai_answer = self.ai.analyze(modul_name="SQLi", payload=payload, baseline_text=baseline_res.text, current_text=res_text)
+                        ai_answer = self.ai.analyze(module_name="SQLi", payload=payload, baseline_text=baseline_res.text, current_text=res_text)
                         if not ai_answer: continue
                         
                         clean_json = ai_answer.replace("```json", "").replace("```", "").strip()

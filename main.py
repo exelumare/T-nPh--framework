@@ -25,6 +25,9 @@ from modules.php2shell import run_php2shell_module
 from modules.api_sqli import APISQLInjectionModule
 from modules.api_fuzzer import APIFuzzerModule
 from modules.sensitive_files import SensitiveFilesModule
+from modules.weaponized.weaponized import WeaponizedModule
+from modules.weaponized.sqli_dumper import SQLiDumperModule
+from modules.weaponized.cmd_shell import CmdShellModule
 
 # Utils Imports
 from utils.platform import clear_screen
@@ -48,7 +51,10 @@ def _build_modules(choice):
         "ssrf": [SSRFModule()], 
         "subdomain": [SubdomainModule()], 
         "api": [APIFuzzerModule(), APISQLInjectionModule()], 
-        "recon": [SensitiveFilesModule()]
+        "recon": [SensitiveFilesModule()],
+        "weaponize": [WeaponizedModule()],
+        "sqli_dump": [SQLiDumperModule()],
+        "cmd_shell": [CmdShellModule()]
     }
     return m.get(choice, [])
 
@@ -155,7 +161,7 @@ def _set_dvwa_security(client, base_url, sec_level, auth_checker):
 def main():
     parser = argparse.ArgumentParser(description="TànPhá V5")
     parser.add_argument("-u", "--url", help="Target URL (Headless mode)")
-    parser.add_argument("-m", "--module", choices=["full","sqli","cmd","upload","lfi","xss","ssrf","subdomain","php2shell","api","recon"])
+    parser.add_argument("-m", "--module", choices=["full","sqli","cmd","upload","lfi","xss","ssrf","subdomain","php2shell","api","recon","weaponize","sqli_dump","cmd_shell"])
     parser.add_argument("-e", "--evasion", type=int, choices=[1,2,3], default=1)
     parser.add_argument("--delay", type=float, default=0.5)
     parser.add_argument("-c", "--cookie")
